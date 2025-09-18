@@ -1,0 +1,150 @@
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.result.cache
+###< phpunit/phpunit ###
+
+###> symfony/phpunit-bridge ###
+.phpunit.result.cache
+/phpunit.xml
+###< symfony/phpunit-bridge ###
+
+###> lexik/jwt-authentication-bundle ###
+/config/jwt/*.pem
+###< lexik/jwt-authentication-bundle ###
+
+###> PHPStorm ###
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/contentModel.xml
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.xml
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+.idea/**/gradle.xml
+.idea/**/libraries
+.idea/**/mongoSettings.xml
+.idea/**/jarRepositories.xml
+.idea/**/compiler.xml
+.idea/**/modules.xml
+.idea/**/misc.xml
+.idea/**/deploymentTargetDropDown.xml
+.idea/**/render.experimental.xml
+.idea/**/navEditor.xml
+.idea/**/assetWizardSettings.xml
+###< PHPStorm ###
+
+###> Laravel Idea Plugin (if installed) ###
+.laravel-idea/
+_ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+###< Laravel Idea Plugin ###
+
+###> Docker ###
+.docker/
+docker-compose.override.yml
+.env.docker
+###< Docker ###
+
+###> Node.js (if using) ###
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+###< Node.js ###
+
+###> OS ###
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+###< OS ###
+
+###> Logs ###
+*.log
+/var/log/
+/storage/logs/
+###< Logs ###
+
+###> Cache ###
+/var/cache/
+/storage/framework/cache/
+.cache/
+###< Cache ###
+
+###> Development Tools ###
+.vscode/
+.vs/
+.history/
+composer.phar
+.phpunit.result.cache
+.php_cs.cache
+.php-cs-fixer.cache
+psalm.xml
+phpstan.neon
+phpcs.xml
+.phpmd.xml
+###< Development Tools ###
+
+###> API Platform ###
+/public/docs/
+###< API Platform ###
+
+###> Backup files ###
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+###< Backup files ###
+
+###> Temporary files ###
+*.tmp
+*.temp
+/tmp/
+###< Temporary files ###

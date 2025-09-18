@@ -1,0 +1,432 @@
+{
+	"info": {
+		"_postman_id": "4b33a357-261b-41e5-b803-d4f0f9ae3bf1",
+		"name": "Evergrowth Sales Intelligence API",
+		"description": "Complete API testing collection for Evergrowth platform with JWT authentication and contact import functionality",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12429164"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@evergrowth.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user account"
+					},
+					"response": []
+				},
+				{
+					"name": "Login (Get JWT Token)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Auto-save JWT token from response",
+									"if (pm.response.code === 200) {",
+									"    const responseJson = pm.response.json();",
+									"    pm.globals.set('jwt_token', responseJson.token);",
+									"    console.log('JWT Token saved:', responseJson.token);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin@example.com\",\n  \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/login_check",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"login_check"
+							]
+						},
+						"description": "Login and get JWT token (auto-saved to jwt_token variable)"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contact Import",
+			"item": [
+				{
+					"name": "Import Contact - Alice (Friendly)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Johnson\",\n  \"emailAddress\": \"c@acme.com\",\n  \"companyInfo\": {\n    \"name\": \"Acme Inc.\",\n    \"department\": \"Sales\"\n  },\n  \"toneOfVoice\": \"friendly\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/import-contact",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"import-contact"
+							]
+						},
+						"description": "Import contact with friendly tone of voice"
+					},
+					"response": []
+				},
+				{
+					"name": "Import Contact - Bob (Professional)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Bob\",\n  \"lastName\": \"Smith\",\n  \"emailAddress\": \"bob.smith@techcorp.com\",\n  \"companyInfo\": {\n    \"name\": \"TechCorp Solutions\",\n    \"department\": \"Engineering\"\n  },\n  \"toneOfVoice\": \"professional\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/import-contact",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"import-contact"
+							]
+						},
+						"description": "Import contact with professional tone of voice"
+					},
+					"response": []
+				},
+				{
+					"name": "Import Contact - Carol (Technical)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Carol\",\n  \"lastName\": \"Davis\",\n  \"emailAddress\": \"carol.davis@innovate.io\",\n  \"companyInfo\": {\n    \"name\": \"InnovateTech\",\n    \"department\": \"DevOps\"\n  },\n  \"toneOfVoice\": \"technical\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/import-contact",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"import-contact"
+							]
+						},
+						"description": "Import contact with technical tone of voice"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contact CRUD Operations",
+			"item": [
+				{
+					"name": "Get All Contacts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/contacts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"contacts"
+							]
+						},
+						"description": "Retrieve all contacts"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Contact by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/contacts/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"contacts",
+								"1"
+							]
+						},
+						"description": "Get specific contact by ID (check for personalizedEmailContent)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Contact",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Alice Johnson Updated\",\n  \"email\": \"alice@acme.com\",\n  \"company\": \"Acme Inc.\",\n  \"jobTitle\": \"Senior Sales Manager\",\n  \"toneOfVoice\": \"professional\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/contacts/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"contacts",
+								"1"
+							]
+						},
+						"description": "Update existing contact"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Contact",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/contacts/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"contacts",
+								"1"
+							]
+						},
+						"description": "Delete contact by ID"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Error Testing",
+			"item": [
+				{
+					"name": "Invalid Email Format",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Invalid\",\n  \"lastName\": \"Email\",\n  \"emailAddress\": \"not-an-email\",\n  \"companyInfo\": {\n    \"name\": \"Test Corp\",\n    \"department\": \"Testing\"\n  },\n  \"toneOfVoice\": \"professional\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/import-contact",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"import-contact"
+							]
+						},
+						"description": "Test validation - should return 400 Bad Request"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Tone of Voice",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Invalid\",\n  \"lastName\": \"Tone\",\n  \"emailAddress\": \"invalid@test.com\",\n  \"companyInfo\": {\n    \"name\": \"Test Corp\",\n    \"department\": \"Testing\"\n  },\n  \"toneOfVoice\": \"invalid_tone\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/import-contact",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"import-contact"
+							]
+						},
+						"description": "Test validation - should return 400 Bad Request"
+					},
+					"response": []
+				},
+				{
+					"name": "Missing Required Fields",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Incomplete\",\n  \"emailAddress\": \"incomplete@test.com\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/import-contact",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"import-contact"
+							]
+						},
+						"description": "Test validation - should return 400 Bad Request"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"exec": [
+					"// Auto-set base URL",
+					"pm.globals.set('baseUrl', 'http://localhost');"
+				],
+				"type": "text/javascript"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost",
+			"type": "string"
+		}
+	]
+}
