@@ -35,7 +35,7 @@ Obtain access token by logging in:
 ```
 curl -X POST http://localhost/api/login_check
 -H "Content-Type: application/json"
--d '{"email": "admin@example.com", "password": "password"}'
+-d '{"username": "admin@example.com", "password": "password"}'
 ```
 
 The response includes:
